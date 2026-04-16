@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário Meu Amor 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff9ecf,#ffcce6);
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    font-size:4rem;
+    animation: brilho 2s infinite alternate;
+}
+
+header p{
+    font-size:1.3rem;
+    max-width:700px;
+    margin-top:20px;
+}
+
+@keyframes brilho{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 30px pink; }
+}
+
+.botao{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d94;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.botao:hover{
+    transform:scale(1.1);
+}
+
+section{
+    padding:80px 20px;
+}
+
+.titulo{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:40px;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:auto;
+    align-items:start;
+}
+
+.foto{
+    background:white;
+    padding:10px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    transition:0.3s;
+    height:fit-content;
+}
+
+.foto:hover{
+    transform:translateY(-10px);
+}
+
+.foto img{
+    width:100%;
+    display:block;
+    border-radius:15px;
+}
+
+.mensagem{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    font-size:1.2rem;
+    line-height:2;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.2);
+}
+
+.coracoes{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    top:0;
+    left:0;
+}
+
+.coracao{
+    position:absolute;
+    color:white;
+    animation: subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="coracoes"></div>
+
+<header>
+    <h1>Feliz Aniversário Meu Amor 💖</h1>
+    <p>
+        Hoje é um dia muito especial, porque o amor da minha vida está completando mais um ano de existência.
+        Obrigado por iluminar meus dias e fazer minha vida mais feliz. 💕
+    </p>
+
+    <button class="botao" onclick="document.getElementById('galeria').scrollIntoView({behavior:'smooth'})">
+        Ver Nossas Fotos 📸
+    </button>
+</header>
+
+<section id="galeria">
+    <h2 class="titulo">Nossos Momentos ✨</h2>
+
+    <div class="galeria">
+
+        <div class="foto">
+            <img src="https://i.imgur.com/75wJocJ.png" alt="Foto 1">
+        </div>
+
+        <div class="foto">
+            <img src="https://i.imgur.com/wLYeVjb.png" alt="Foto 2">
+        </div>
+
+        <div class="foto">
+            <img src="https://i.imgur.com/CxQEDYr.png" alt="Foto 3">
+        </div>
+
+        <div class="foto">
+            <img src="https://i.imgur.com/xVeeiuP.png" alt="Foto 4">
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="titulo">Uma Mensagem Para Você 💌</h2>
+
+    <div class="mensagem">
+        Meu amor, quero que saiba que cada momento ao seu lado é especial.
+        Você é a pessoa mais incrível que já entrou na minha vida, e sou muito grato
+        por cada sorriso, cada abraço e cada instante com você.
+        <br><br>
+        Espero passar muitos outros aniversários ao seu lado.
+        Eu te amo infinitamente. ❤️
+    </div>
+</section>
+
+<footer>
+    Feito com muito amor só para você 💖
+</footer>
+
+<script>
+function criarCoracao(){
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "❤";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = Math.random() * 20 + 15 + "px";
+    coracao.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.querySelector(".coracoes").appendChild(coracao);
+
+    setTimeout(()=>{
+        coracao.remove();
+    },6000);
+}
+
+setInterval(criarCoracao,300);
+</script>
+
+</body>
+</html>
